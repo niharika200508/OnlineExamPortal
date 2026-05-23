@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Exam</title>
+    <style>
+        body { font-family: Arial; margin: 30px; background: #f4f4f4; }
+        h2 { color: #333; }
+        .question { background: white; padding: 20px; margin: 15px 0; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        button { padding: 12px 25px; background: #28a745; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; }
+        #timer { font-size: 22px; color: red; font-weight: bold; text-align: center; }
+    </style>
+</head>
+<body>
+    <h2>Online Exam - Computer Science</h2>
+    <p id="timer">Time Left: 20 minutes</p>
+
+    <div class="question">
+        <p><strong>1. What is the capital of India?</strong></p>
+        <input type="radio" name="q1" value="A"> A) Delhi<br>
+        <input type="radio" name="q1" value="B"> B) Mumbai<br>
+        <input type="radio" name="q1" value="C"> C) Kolkata
+    </div>
+
+    <div class="question">
+        <p><strong>2. 2 + 2 = ?</strong></p>
+        <input type="radio" name="q2" value="A"> A) 3<br>
+        <input type="radio" name="q2" value="B"> B) 4<br>
+        <input type="radio" name="q2" value="C"> C) 5
+    </div>
+
+    <div class="question">
+        <p><strong>3. Python is a?</strong></p>
+        <input type="radio" name="q3" value="A"> A) Programming Language<br>
+        <input type="radio" name="q3" value="B"> B) Database<br>
+        <input type="radio" name="q3" value="C"> C) Hardware
+    </div>
+
+    <button onclick="submitExam()">Submit Exam</button>
+
+    <script>
+        let timeLeft = 20 * 60;
+        const timerEl = document.getElementById('timer');
+
+        const interval = setInterval(() => {
+            let min = Math.floor(timeLeft / 60);
+            let sec = timeLeft % 60;
+            timerEl.textContent = `Time Left: \( {min}: \){sec < 10 ? '0' : ''}${sec}`;
+            timeLeft--;
+            if (timeLeft < 0) submitExam();
+        }, 1000);
+
+        function submitExam() {
+            clearInterval(interval);
+            
+            let score = 0;
+            if (document.querySelector('input[name="q1"]:checked')?.value === "A") score++;
+            if (document.querySelector('input[name="q2"]:checked')?.value === "B") score++;
+            if (document.querySelector('input[name="q3"]:checked')?.value === "A") score++;
+
+            sessionStorage.setItem('score', score);
+            window.location.href = `/result?score=${score}`;
+        }
+    </script>
+</body>
+</html>

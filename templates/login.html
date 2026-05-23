@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 80px; }
+        input { padding: 12px; margin: 8px; width: 280px; font-size: 16px; }
+        button { padding: 12px 30px; background: blue; color: white; border: none; font-size: 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>Login to Online Exam Portal</h2>
+    <form action="/login" method="POST">
+        <input type="text" name="username" placeholder="Username" required><br>
+        <input type="password" name="password" placeholder="Password" required><br><br>
+        <button type="submit">Login</button>
+    </form>
+    <p>Try: student / 123</p>
+</body>
+</html>
